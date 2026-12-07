@@ -20,34 +20,22 @@ import { mediaLab } from "./mediaLab";
 import { production } from "./production";
 import { transcript } from "./transcript";
 import { materials } from "./materials";
+import { viMessages } from "./vi";
 
-// 所有命名空间集中注册（新增页面时在此追加一行）
 const namespaces = {
-  common,
-  home,
-  start,
-  topic,
-  newProject,
-  clone,
-  batch,
-  products,
-  settings,
-  generationSettings,
-  showcase,
-  script,
-  assets,
-  video,
-  exportPage,
-  projectsPage,
-  presenters,
-  mediaLab,
-  production,
-  transcript,
-  materials,
+  common, home, start, topic, newProject, clone, batch, products, settings,
+  generationSettings, showcase, script, assets, video, exportPage, projectsPage,
+  presenters, mediaLab, production, transcript, materials,
 };
 
-/** messages[locale][namespace][key] = 翻译文本 */
+/** messages[locale][namespace][key] = localized text. Missing Vietnamese entries fall back to English. */
 export const messages: Record<Locale, Record<string, Record<string, string>>> = {
-  zh: Object.fromEntries(Object.entries(namespaces).map(([ns, m]) => [ns, m.zh])),
-  en: Object.fromEntries(Object.entries(namespaces).map(([ns, m]) => [ns, m.en])),
+  zh: Object.fromEntries(Object.entries(namespaces).map(([namespace, value]) => [namespace, value.zh])),
+  en: Object.fromEntries(Object.entries(namespaces).map(([namespace, value]) => [namespace, value.en])),
+  vi: Object.fromEntries(
+    Object.entries(namespaces).map(([namespace, value]) => [
+      namespace,
+      { ...value.en, ...viMessages[namespace] },
+    ]),
+  ),
 };
